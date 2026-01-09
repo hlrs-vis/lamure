@@ -32,7 +32,7 @@ target_link_libraries(${PROJECT_NAME}
         optimized ${Boost_THREAD_LIBRARY_RELEASE} debug ${Boost_THREAD_LIBRARY_DEBUG}
         optimized ${E57RefImpl_LIBRARY_RELEASE} debug ${E57RefImpl_LIBRARY_DEBUG}
         optimized ${OSG_LIBRARY_RELEASE} debug ${OSG_LIBRARY_DEBUG}
-        optimized ${XERCES_LIBRARY_RELEASE} debug ${XERCES_LIBRARY_DEBUG}
+        ${XERCESC_LIBRARIES}
         )
 ELSE(MSVC)
 target_link_libraries(${PROJECT_NAME}

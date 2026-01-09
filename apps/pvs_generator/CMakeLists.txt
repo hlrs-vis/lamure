@@ -3,13 +3,18 @@
 
 link_directories(${SCHISM_LIBRARY_DIRS})
 
+find_package(FREEGLUT REQUIRED)
+
 include_directories(${PVS_COMMON_INCLUDE_DIR}
                     ${PVS_PREPROCESSING_INCLUDE_DIR}
 					${REND_INCLUDE_DIR} 
                     ${COMMON_INCLUDE_DIR}
                     ${GLUT_INCLUDE_DIR}
                     ${FREEIMAGE_INCLUDE_DIR}
-			        ${LAMURE_CONFIG_DIR})
+			        ${LAMURE_CONFIG_DIR}
+                    
+  ${FREEGLUT_INCLUDE_DIRS}
+)
 
 include_directories(SYSTEM ${SCHISM_INCLUDE_DIRS}
 						   ${Boost_INCLUDE_DIR})
@@ -28,7 +33,7 @@ target_link_libraries(${PROJECT_NAME}
     ${REND_LIBRARY}
     ${OpenGL_LIBRARIES} 
     ${GLUT_LIBRARY}
-    ${Boost_FILESYSTEM_LIBRARY_RELEASE}
+    ${Boost_FILESYSTEM_LIBRARY}
     ${FREEIMAGE_LIBRARY}
     ${FREEIMAGEPLUS_LIBRARY}
     ${GLFW_LIBRARIES}
@@ -40,10 +45,9 @@ target_link_libraries(${PROJECT_NAME}
 ${OSG_LIBRARIES}
     ${E57_LIBRARY}
     ${XERCESC_LIBRARIES}
-    ${GLUT_LIBRARY}
-    ${GLUT_glut_LIBRARY}
+    FreeGLUT::freeglut
     )
 
-add_dependencies(${PROJECT_NAME} lamure_pvs_preprocessing lamure_common)
+add_dependencies(${PROJECT_NAME} lamure_pvs_preprocessing lamure_common FreeGLUT::freeglut)
 
 MsvcPostBuild(${PROJECT_NAME})

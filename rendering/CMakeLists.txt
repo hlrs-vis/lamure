@@ -28,11 +28,16 @@ SOURCE_GROUP("shaders" FILES ${SHADERS})
 ############################################################
 # Build library
 
+find_package(FREEGLUT REQUIRED)
+
+
 include_directories(${PROJECT_INCLUDE_DIR} 
                     ${COMMON_INCLUDE_DIR}
                     ${GLM_INCLUDE_DIR}
                     ${PVS_COMMON_INCLUDE_DIR} 
-                    ${LAMURE_CONFIG_DIR})
+                    ${LAMURE_CONFIG_DIR}
+                    ${FREEGLUT_INCLUDE}
+                    )
 
 include_directories(SYSTEM ${SCHISM_INCLUDE_DIRS}
                            ${Boost_INCLUDE_DIR})
@@ -41,7 +46,7 @@ link_directories(${SCHISM_LIBRARY_DIRS})
 
 add_library(${PROJECT_NAME} SHARED ${PROJECT_INCLUDES} ${PROJECT_SOURCES} ${SHADERS})
 
-add_dependencies(${PROJECT_NAME} lamure_common lamure_preprocessing lamure_pvs_common)
+add_dependencies(${PROJECT_NAME} lamure_common lamure_preprocessing lamure_pvs_common FreeGLUT::freeglut)
 
 IF (MSVC)
     SET_TARGET_PROPERTIES(${PROJECT_NAME} PROPERTIES COMPILE_FLAGS "-D LAMURE_RENDERING_LIBRARY")
@@ -63,6 +68,7 @@ target_link_libraries(${PROJECT_NAME}
     optimized ${Boost_THREAD_LIBRARY_RELEASE} debug ${Boost_THREAD_LIBRARY_DEBUG}
     optimized ${Boost_DATE_TIME_LIBRARY_RELEASE} debug ${Boost_DATE_TIME_LIBRARY_DEBUG}
     optimized ${Boost_PROGRAM_OPTIONS_LIBRARY_RELEASE} debug ${Boost_PROGRAM_OPTIONS_LIBRARY_DEBUG}
+    optimized ${FREEGLUT_RELEASE} debug ${FREEGLUT_DEBUG}
     ${FREEIMAGE_LIBRARY}
     )
 

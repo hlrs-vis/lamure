@@ -17,6 +17,8 @@ SOURCE_GROUP("preprocessing" FILES ${MAIN_INC})
 set(PROJECT_SOURCES ${MAIN_SRC})
 set(PROJECT_INCLUDES ${MAIN_INC})
 
+find_package(FREEGLUT REQUIRED)
+
 include_directories(${PROJECT_INCLUDE_DIR} 
                     ${COMMON_INCLUDE_DIR}
                     ${FREEGLUT_INCLUDE_DIR}
@@ -27,6 +29,7 @@ include_directories(${PROJECT_INCLUDE_DIR}
                     ${GMP_INCLUDE_DIR} 
                     ${MPFR_INCLUDE_DIR}
                     ${REND_INCLUDE_DIR} 
+                    ${FREEGLUT_INCLUDE_DIRS} 
                     )
 
 include_directories(SYSTEM ${SCHISM_INCLUDE_DIRS}
@@ -54,7 +57,7 @@ target_link_libraries(${PROJECT_NAME}
     ${COMMON_LIBRARY}
     ${PVS_COMMON_LIBRARY}
     ${PROJECT_LIBS}
-    ${FREEGLUT_LIBRARY}
+    ${FREEIMAGE_LIBRARY}
     ${GMP_LIBRARY}
     ${MPFR_LIBRARY}
     optimized ${SCHISM_CORE_LIBRARY} debug ${SCHISM_CORE_LIBRARY_DEBUG}
@@ -65,6 +68,7 @@ target_link_libraries(${PROJECT_NAME}
     optimized ${CGAL_CORE_LIBRARY} debug ${CGAL_CORE_LIBRARY_DEBUG}
     optimized ${Boost_REGEX_LIBRARY_RELEASE} debug ${Boost_REGEX_LIBRARY_DEBUG}
     lamure_rendering
+     FreeGLUT::freeglut
     )
 
 ###############################################################################

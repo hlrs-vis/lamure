@@ -21,9 +21,9 @@ target_link_libraries(${PROJECT_NAME}
     ${GLUT_LIBRARY}
     ${OSG_LIBRARIES}
     ${E57_LIBRARY}
-    ${XERCESC_LIBRARIES}
+    optimized ${XercesC_LIBRARY_RELEASE} debug ${XercesC_LIBRARY_DEBUG}
     )
 
-add_dependencies(${PROJECT_NAME} lamure_preprocessing lamure_common)
+add_dependencies(${PROJECT_NAME} lamure_preprocessing lamure_common FreeGLUT::freeglut)
 
 MsvcPostBuild(${PROJECT_NAME})

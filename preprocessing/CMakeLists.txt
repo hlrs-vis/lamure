@@ -32,6 +32,8 @@ SOURCE_GROUP("io\\ply" FILES ${PLY_INC})
 set(PROJECT_SOURCES ${MAIN_SRC} ${IO_SRC} ${PLY_SRC})
 set(PROJECT_INCLUDES ${MAIN_INC} ${MAIN_INL} ${IO_INC} ${PLY_INC})
 
+find_package(FREEGLUT REQUIRED)
+
 include_directories(${PROJECT_INCLUDE_DIR}
         ${PROJECT_INCLUDE_DIR} 
         ${COMMON_INCLUDE_DIR}
@@ -51,7 +53,7 @@ link_directories(${SCHISM_LIBRARY_DIRS})
 
 add_library(${PROJECT_NAME} SHARED ${PROJECT_INCLUDES} ${PROJECT_SOURCES})
 
-add_dependencies(${PROJECT_NAME} lamure_common)
+add_dependencies(${PROJECT_NAME} lamure_common FreeGLUT::freeglut)
 
 IF (MSVC)
     SET_TARGET_PROPERTIES(${PROJECT_NAME} PROPERTIES COMPILE_FLAGS "-D LAMURE_PREPROCESSING_LIBRARY -DBOOST_ALL_NO_LIB")
@@ -68,11 +70,11 @@ set(PREPROC_LIBRARY ${PROJECT_NAME})
 IF(MSVC)
 target_link_libraries(${PROJECT_NAME}
         ${COMMON_LIBRARY}
-        ${PROJECT_LIBS}
+        #${PROJECT_LIBS}
         optimized ${Boost_THREAD_LIBRARY_RELEASE} debug ${Boost_THREAD_LIBRARY_DEBUG}
         optimized ${E57RefImpl_LIBRARY_RELEASE} debug ${E57RefImpl_LIBRARY_DEBUG}
         optimized ${OSG_LIBRARY_RELEASE} debug ${OSG_LIBRARY_DEBUG}
-        optimized ${XERCES_LIBRARY_RELEASE} debug ${XERCES_LIBRARY_DEBUG}
+    optimized ${XercesC_LIBRARY_RELEASE} debug ${XercesC_LIBRARY_DEBUG}
         )
 ELSE(MSVC)
 target_link_libraries(${PROJECT_NAME}

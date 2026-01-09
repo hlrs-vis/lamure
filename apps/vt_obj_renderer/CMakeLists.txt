@@ -3,6 +3,8 @@
 
 link_directories(${SCHISM_LIBRARY_DIRS})
 
+find_package(FREEGLUT REQUIRED)
+
 include_directories(
   ${REND_INCLUDE_DIR}
   ${PROV_INCLUDE_DIR}
@@ -14,6 +16,7 @@ include_directories(
   ${FREEGLUT_INCLUDE_DIR}
   ${GLEW_INCLUDE_DIRS}
   ${OpenGL_INCLUDE_DIRS}
+  ${FREEGLUT_INCLUDE_DIRS}
 )
 
 link_directories(${OpenGL_LIBRARY_DIRS})
@@ -38,6 +41,7 @@ target_link_libraries(${PROJECT_NAME}
   ${FREEGLUT_LIBRARY}
   ${GLEW_LIBRARY}
   ${OpenGL_LIBRARIES}
+  FreeGLUT::freeglut  
   optimized ${SCHISM_CORE_LIBRARY} debug ${SCHISM_CORE_LIBRARY_DEBUG}
   optimized ${SCHISM_GL_CORE_LIBRARY} debug ${SCHISM_GL_CORE_LIBRARY_DEBUG}
   optimized ${SCHISM_GL_UTIL_LIBRARY} debug ${SCHISM_GL_UTIL_LIBRARY_DEBUG}
