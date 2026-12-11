@@ -273,6 +273,7 @@ void bvh::downsweep(
         translation_ = translation;
 
         LOGGER_INFO("The surfels will be translated by: " << translation);
+        
 
         input_bb.min() -= translation;
         input_bb.max() -= translation;
@@ -290,6 +291,34 @@ void bvh::downsweep(
     else
     {
         translation_ = vec3r(0.0);
+    }
+
+    if (!prov_input_file.empty())
+    {
+        const std::string metadata_filename = prov_input_file + ".metadata";
+        const std::string bvh_url = add_to_path(base_path_, ".bvh").filename().generic_string();
+        std::ofstream metadata_file(metadata_filename);
+        if (!metadata_file.is_open())
+        {
+            LOGGER_ERROR("Failed to open translation metadata file: \"" << metadata_filename << "\"");
+        }
+        else
+        {
+            metadata_file << "#VRML V2.0 utf8\n\n";
+            metadata_file << "Transform {\n";
+            metadata_file << "  translation " << translation_.x << " " << translation_.y << " " << translation_.z << "\n";
+            metadata_file << "  children [\n";
+            metadata_file << "    Inline {\n";
+            metadata_file << "      url [ \"" << bvh_url << "\" ]\n";
+            metadata_file << "    }\n";
+            metadata_file << "  ]\n";
+            metadata_file << "}\n";
+            metadata_file.close();
+            if (!metadata_file)
+            {
+                LOGGER_ERROR("Failed to write translation metadata file: \"" << metadata_filename << "\"");
+            }
+        }
     }
 
     nodes_[0].set_bounding_box(input_bb);
