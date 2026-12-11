@@ -20,6 +20,7 @@
 #include <lamure/pre/io/format_bin_prov.h>
 #include <lamure/pre/io/format_ply.h>
 #include <lamure/pre/io/format_e57.h>
+#include <lamure/pre/io/format_las.h>
 #include <lamure/pre/io/converter.h>
 
 #include <lamure/pre/normal_computation_plane_fitting.h>
@@ -74,6 +75,8 @@ auto get_start_stage = [](const std::string &ext) -> uint16_t
         {".xyz_bin", 0}, 
         {".ply", 0}, 
         {".e57", 0}, 
+        {".las", 0},
+        {".laz", 0},
         {".bin", 1}, 
         {".bin_all", 2}, 
         {".bin_wo_outlier", 2}, 
@@ -163,6 +166,12 @@ boost::filesystem::path builder::convert_to_binary(std::string const &input_file
     {
         binary_file += ".bin";
         format_in = std::make_shared<format_e57>();
+        format_out = std::make_shared<format_bin>();
+    }
+    else if(input_type == ".las" || input_type == ".laz")
+    {
+        binary_file += ".bin";
+        format_in = std::make_shared<format_las>();
         format_out = std::make_shared<format_bin>();
     }
     else if(input_type == ".xyz_prov")

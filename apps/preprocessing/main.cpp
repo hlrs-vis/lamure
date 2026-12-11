@@ -20,6 +20,7 @@
 #include <lamure/pre/io/format_bin_all.h>
 #include <lamure/pre/io/format_bin_prov.h>
 #include <lamure/pre/io/format_e57.h>
+#include <lamure/pre/io/format_las.h>
 #include <lamure/pre/io/format_ply.h>
 #include <lamure/pre/io/format_xyz.h>
 #include <lamure/pre/io/format_xyz_all.h>
@@ -187,7 +188,7 @@ int main(int argc, const char *argv[])
             std::cout << od << std::endl;
             std::cout << "Build mode:\n"
                          "  The starting stage is determined by the INPUT file extension:\n"
-                         "    Stage 0 (.xyz, .xyz_all, .ply, .e57): From raw point cloud.\n"
+                         "    Stage 0 (.xyz, .xyz_all, .ply, .e57, .las, .laz): From raw point cloud.\n"
                          "    Stage 1 (.bin): Skips conversion. Starts with normal/radius computation.\n"
                          "    Stage 2 (.bin_all, .bin_all_wo_outlier): Skips conversion and normal/radius computation. Starts with downsweep.\n"
                          "    Stage 4 (.bvhd): Skips downsweep. Starts with upsweep.\n"
@@ -196,7 +197,7 @@ int main(int argc, const char *argv[])
                          "  Example: /lamure_preprocessing.exe -i file1.e57 file2.e57 -o /out --final-stage 5 --max-fanout 2 -d 1024 -r --outlier-ratio 0.00001 --num-outlier-neighbours 24 --neighbours 16 -m 12.0 -t 20 --reduction-algo ndc --normal-computation-algo planefitting --radius-computation-algo naturalneighbours --radius-multiplier 1.0 --rep-radius-algo amean\n\n"
                          "Conversion mode (-c option):\n"
                          "  Converts one or more input files to a target format without building a BVH.\n"
-                         "  Supported input formats: .xyz, .xyz_all, .xyz_grey, .ply, .e57\n"
+                         "  Supported input formats: .xyz, .xyz_all, .xyz_grey, .ply, .e57, .las, .laz (LAZ requires LASzip)\n"
                          "  Supported output formats: .bin, .bin_all, .bin_prov\n"
                          "  Example: " + exec_name + " -c -i file.e57 -o file.bin\n\n"
                          "Merge mode (-g option):\n"
@@ -226,6 +227,8 @@ int main(int argc, const char *argv[])
     f[".bin_all"] = &lamure::pre::create_format_instance<lamure::pre::format_bin_all>;
     f[".bin_prov"] = &lamure::pre::create_format_instance<lamure::pre::format_bin_prov>;
     f[".e57"] = &lamure::pre::create_format_instance<lamure::pre::format_e57>;
+    f[".las"] = &lamure::pre::create_format_instance<lamure::pre::format_las>;
+    f[".laz"] = &lamure::pre::create_format_instance<lamure::pre::format_las>;
 
 
     // --- helper lambdas ---

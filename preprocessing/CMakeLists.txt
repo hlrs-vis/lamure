@@ -49,6 +49,14 @@ include_directories(${PROJECT_INCLUDE_DIR}
 include_directories(SYSTEM ${SCHISM_INCLUDE_DIRS}
         ${Boost_INCLUDE_DIR})
 
+# LAS files are read directly; compressed LAZ files use LASzip when available.
+find_path(LASZIP_INCLUDE_DIR NAMES laszip_api.h PATH_SUFFIXES laszip)
+find_library(LASZIP_LIBRARY NAMES laszip3 laszip)
+if (LASZIP_INCLUDE_DIR AND LASZIP_LIBRARY)
+    include_directories(${LASZIP_INCLUDE_DIR})
+    add_definitions(-DLAMURE_HAVE_LASZIP)
+endif ()
+
 link_directories(${SCHISM_LIBRARY_DIRS})
 
 add_library(${PROJECT_NAME} SHARED ${PROJECT_INCLUDES} ${PROJECT_SOURCES})
@@ -83,6 +91,10 @@ target_link_libraries(${PROJECT_NAME}
         optimized ${Boost_THREAD_LIBRARY_RELEASE}
         )
 ENDIF(MSVC)
+
+if (LASZIP_INCLUDE_DIR AND LASZIP_LIBRARY)
+    target_link_libraries(${PROJECT_NAME} ${LASZIP_LIBRARY})
+endif ()
 
 if (${LAMURE_USE_CGAL_FOR_NNI})
     target_link_libraries(${PROJECT_NAME}
