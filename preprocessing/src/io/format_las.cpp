@@ -8,7 +8,7 @@
 #include <vector>
 
 #ifdef LAMURE_HAVE_LASZIP
-#include <laszip_api.h>
+#include <laszip/laszip_api.h>
 #endif
 
 namespace lamure { namespace pre {

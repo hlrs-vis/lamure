@@ -50,7 +50,7 @@ include_directories(SYSTEM ${SCHISM_INCLUDE_DIRS}
         ${Boost_INCLUDE_DIR})
 
 # LAS files are read directly; compressed LAZ files use LASzip when available.
-find_path(LASZIP_INCLUDE_DIR NAMES laszip_api.h PATH_SUFFIXES laszip)
+find_path(LASZIP_INCLUDE_DIR NAMES laszip/laszip_api.h)
 find_library(LASZIP_LIBRARY NAMES laszip3 laszip)
 if (LASZIP_INCLUDE_DIR AND LASZIP_LIBRARY)
     include_directories(${LASZIP_INCLUDE_DIR})
